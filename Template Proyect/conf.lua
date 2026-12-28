@@ -8,13 +8,14 @@ if ffi.os == "Windows" then
 end
 
 function love.conf(t)
+    t.version = "11.5"
     t.identity = "Nil" -- Save file directory.
     t.console = not GameReleased
 
     t.window.title = "Template Proyect"
     t.window.icon = nil
-    t.window.width = 1600
-    t.window.height = 900
+    t.window.width = 0
+    t.window.height = 0
     t.window.highdpi = true
     t.window.usedpiscale = false
     t.window.vsync = 1

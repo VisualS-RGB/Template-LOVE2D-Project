@@ -1,11 +1,10 @@
-local Colors = require"libraries.colors"
-
 local scene = {}
 
 function scene:load()
 end
 
-function scene:update(dt)
+function scene:keypressed(k)
+    if k == "r" then StateManager:ReloadState() end
 end
 
 function scene:draw()

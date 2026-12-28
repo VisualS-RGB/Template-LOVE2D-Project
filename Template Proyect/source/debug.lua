@@ -1,51 +1,52 @@
+local Colors = require"libraries.colors"
+
 local debug = {
     debugMenu = false,
+    vSync = not GameReleased and love.window.getVSync() == 1 and true,
 
     text = "",
 
-    leftTexts = {},
+    texts = {},
     rightTexts = {},
 }
-
-local padding = 3
-local textYsize = 14
 
 function debug:update()
     if GameReleased or not self.debugMenu then return end
 
-    -- Left column:
-    self.leftTexts = {
-        "Debug Panel UwU",
-        "FPS: " .. tostring(love.timer.getFPS()),
-        "Text: " ..tostring(self.text),
-        "U can print data here ;)",
-    }
+    -- Get RAM parameters in MB:
+    local ram = collectgarbage('count') / 1024
+    local vram = love.graphics.getStats().texturememory / 1024 / 1024
 
-    -- Right column:
-    self.rightTexts = {
-        -- Insert texts here:
+    -- Left column:
+    self.texts = {
+        " -Debug Panel- ",
+        "GameName v0.2.1-Development",
+        string.format("FPS: %d, VSync: %s", love.timer.getFPS(), self.vSync),
+        string.format("RAM: %d MB, VRAM: %d MB", ram, vram),
+        "GameState: " .. tostring(StateManager:StateName()),
+        "",
+        "U can print data here ;)",
     }
 end
 
 function debug:draw()
     if GameReleased or not self.debugMenu then return end
-   
-    love.graphics.setColor(1, 1, 1, 1)
 
-    -- Print data:
-    -- Left:
-    for i, text in ipairs(self.leftTexts) do
-        love.graphics.print(text, padding, padding + textYsize * (i - 1))
+    local font = love.graphics.getFont()
+    love.graphics.setColor(1, 1, 1, 1)
+    local h = font:getHeight("text") + 2 -- Get font height.
+
+    -- Draw darker corner:
+    for i, text in ipairs(self.texts) do
+        local w = font:getWidth(text)
+        love.graphics.setColor(Colors:withAlpha(Colors.black, 0.5))
+        love.graphics.rectangle("fill", 0, h * (i - 1), w + 4, h)
     end
 
-    -- Right:
-    for i, text in ipairs(self.rightTexts) do
-        local textWidth = love.graphics.getFont():getWidth(text)
-        love.graphics.print(
-            text,
-            Push:getWidth() - textWidth - padding,
-            padding + textYsize * (i - 1)
-        )
+    -- Print data:
+    for i, text in ipairs(self.texts) do
+        love.graphics.setColor(Colors.white)
+        love.graphics.print(text, 0, h * (i - 1))
     end
 end
 
@@ -55,6 +56,12 @@ function debug:keypressed(k)
     if k == "tab" then
         self.debugMenu = not self.debugMenu
     end
+
+    -- Debug panel keycaps:
+    if not self.debugMenu then return end
+
+    if k == "v" then self.vSync = not self.vSync
+    love.window.setVSync(self.vSync) end
 end
 
 return debug

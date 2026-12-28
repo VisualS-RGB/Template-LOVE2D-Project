@@ -43,4 +43,9 @@ local colors = {
     darkBrown = {0.2, 0.075, 0.075},
 }
 
+-- transparency compatibility:
+function colors:withAlpha(color, alpha)
+    return {color[1], color[2], color[3], alpha}
+end
+
 return colors

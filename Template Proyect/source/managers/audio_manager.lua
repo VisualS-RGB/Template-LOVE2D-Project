@@ -1,4 +1,4 @@
-local audioManager = {
+local self = {
     masterVolume = 100,
     sfxVolume = 100,
     musicVolume = 100,
@@ -10,7 +10,7 @@ local audioManager = {
     themesRoute = "assets/sounds/"
 }
 
-function audioManager:PlayTheme(_audio, _volume, _pitch, _loop)
+function self:PlayTheme(_audio, _volume, _pitch, _loop)
     if self.themeSelected ~= nil then
         love.audio.stop(self.themeSelected)
     end
@@ -35,7 +35,7 @@ function audioManager:PlayTheme(_audio, _volume, _pitch, _loop)
     love.audio.play(self.themeSelected)
 end
 
-function audioManager:PlaySfx(_audio, _volume, _pitch, _variablePitch)
+function self:PlaySfx(_audio, _volume, _pitch, _variablePitch)
     local soundToPlay = love.audio.newSource(self.sfxRoute .. _audio, "static") -- Create sound.
 
     -- Set parameters:
@@ -52,15 +52,15 @@ function audioManager:PlaySfx(_audio, _volume, _pitch, _variablePitch)
     love.audio.play(soundToPlay)
 end
 
-function audioManager:ApplyMasterVolume(_volume)
+function self:ApplyMasterVolume(_volume)
     self.masterVolume = _volume
     love.audio.setVolume(self.masterVolume / 100)
 end
 
-function audioManager:SetPause(_pause)
+function self:SetPause(_pause)
     if _pause then self.pausedAudios = love.audio.pause()
     else love.audio.play(self.pausedAudios) 
     self.pausedAudios = nil end
 end
 
-return audioManager
+return self
