@@ -16,7 +16,7 @@ end
 
 function self:Fade(_type, _duration, _function)
     local target
-    if _type == "in" then target = 0 elseif _type == "out" then target = 1 else assert(false, "Invalid transition fade type.") end
+    if _type == "in" then target = 0 elseif _type == "out" then target = 1 else error("Invalid transition fade type.") end
     self.timer:tween(_duration, self, {alpha = target}, "out-quad")
     self.timer:after(_duration * 2, _function)
 end

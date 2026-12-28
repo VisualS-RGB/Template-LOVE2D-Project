@@ -10,7 +10,7 @@ local self = {
 self.stateSelected = nil
 
 function self:LoadState(_state, _fade, _load)
-    if self.states[_state] == nil then assert(false, "no ai un estado re nuv") end
+    if self.states[_state] == nil then error("The state asigned don't exist.") end
 
     if _fade == true then
         self.updating = false

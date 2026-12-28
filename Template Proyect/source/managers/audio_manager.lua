@@ -22,7 +22,7 @@ function self:PlayTheme(_audio, _volume, _pitch, _loop)
     songToPlay:setPitch(_pitch)
 
     if _volume == nil then _volume = 100
-    elseif _volume > 200 then assert(false, "The value inserted on PlayTheme(_volume) is too high!") end -- If the volume is too high, jump an bug screen.
+    elseif _volume > 200 then error("The value inserted on PlayTheme(_volume) is too high!") end -- If the volume is too high, jump an bug screen.
     _volume = _volume * (self.musicVolume/ 100) / 100
     songToPlay:setVolume(_volume / 2)
     
@@ -44,7 +44,7 @@ function self:PlaySfx(_audio, _volume, _pitch, _variablePitch)
     soundToPlay:setPitch(_pitch)
 
     if _volume == nil then _volume = 100
-    elseif _volume > 200 then assert(false, "The value inserted on PlaySFX(_volume) is too high!") end -- If the volume is too high, jump an bug screen.
+    elseif _volume > 200 then error("The value inserted on PlaySFX(_volume) is too high!") end -- If the volume is too high, jump an bug screen.
     _volume = _volume * (self.sfxVolume/ 100) / 100
     _volume = _volume * (self.masterVolume / 100) -- Apply master volume.
     soundToPlay:setVolume(_volume / 2)
